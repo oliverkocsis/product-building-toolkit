@@ -1,47 +1,26 @@
 ---
 name: explore-options
-description: Explore 3–5 mainstream and 3–5 wild alternatives, explain pros and cons, evaluate tradeoffs, and recommend the strongest direction. Use when invoked or when the user asks for both conventional and unconventional options with evaluation across copywriting, design, product ideas, strategy, or other decisions. Do not apply the full workflow to ordinary factual questions or simple edits without a request to explore alternatives.
+description: Explore and compare creative directions for product ideas, design, copywriting, naming, and other open-ended work. Use when invoked or when the user wants both familiar and unexpected options with their tradeoffs. Use challenge-me when the main request is to stress-test a specific proposal.
 ---
 
 # Explore Options
 
-Explore different ways to address the current request, evaluate their tradeoffs, and recommend the strongest direction.
+## Start with what the user brings
 
-## Use the thread as the brief
+Build from whatever the user brings, whether it’s a rough idea, a draft, a visual reference, a problem, or a full brief. Hold explicit requirements fixed and treat early ideas and preferences as starting points that the options can develop or challenge. When the direction is still open, use the options to show what the work could become.
 
-Preserve the audience, goals, constraints, and preferences already established. Apply this skill to the current task without restarting the conversation or asking for information already provided. If invoked alone, apply it to the current topic or artifact. Ask a concise question only if the intended task cannot be identified from context.
+If invoked alone, apply the skill to the current topic or artifact. Ask a concise question only if you can’t tell what the user wants to explore. Honor the requested scope and format. Implement an option only if implementation is also requested.
 
-Respect explicit user overrides to the option count, scope, and output format. Treat this as an exploration and recommendation workflow; do not implement an option unless implementation is also requested.
+Use `challenge-me` when the user wants a dedicated critique of an existing direction. If they also ask for a broad range of alternatives, use `challenge-me` for the critique first, then use its findings to guide the exploration. In that combined workflow, recommend a direction only if the user requests one or explicitly invokes `explore-options`. Honor an explicit request to leave the choice open.
 
-## Generate two groups of options
+## Generate and compare options
 
-- **3–5 streamlined, mainstream options:** Develop clear, practical approaches that fit the brief. Make each meaningfully different in its premise, benefit, framing, or approach.
-- **3–5 wild, extreme options:** Explore unexpected directions and challenge conventional assumptions. Make the creative departure clear while preserving explicit requirements.
+- Cover both conventional options that fit the brief and unconventional options that question an assumption or borrow a mechanism from another context. Preserve explicit requirements in both groups.
+- Present five to seven options total across both groups. Use the lower end for a narrow choice, and make each option distinct in premise or tradeoff. Honor requests for fewer options and cap the total at seven.
+- Show the actual wording or a concrete description of each option. For copy, vary the underlying angle as well as the phrasing. Compare options on the criteria that matter for this brief. Focus the critique of each option on tradeoffs that help the user choose. Distinguish expected effects from established evidence.
 
-Explore before judging. Give promising unconventional ideas enough development to be understood before dismissing them.
+## Recommend and refine
 
-## Make the variety deliberate
+For a standalone exploration, recommend a direction by default. When recommending, test the leading option against the strongest alternative, explain the deciding tradeoff, and present a refined version when useful.
 
-Go beyond asking yourself to be more creative. Give wild options distinct starting points: an unexpected analogy, an approach borrowed from another field, a reversed assumption, or radical simplification.
-
-Make these inspirations relevant to the problem. For wording tasks, change the underlying angle as well as the phrasing. Replace near-duplicates before presenting the options.
-
-## Explain and evaluate
-
-For every option, provide:
-
-- The actual wording or a concrete description of the idea.
-- Specific pros and cons tied to the brief.
-- A concise assessment of where it succeeds and where it falls short.
-
-Use a few criteria appropriate to the task, such as clarity, relevance, distinctiveness, credibility, feasibility, or likely impact. Apply them consistently across both groups. Distinguish expected effects from established evidence.
-
-Take a separate critical pass before recommending. Challenge your initial favorite and distinguish an unfamiliar idea from a weak one. Do not require additional agents or elaborate review loops for routine brainstorming.
-
-## Recommend and sharpen
-
-Choose one option and explain why it best serves the goal, how it beats the strongest alternative, and its main tradeoff. Do not automatically favor the safest or wildest option.
-
-Refine the recommendation once: remove unnecessary complexity and preserve its defining idea. Borrow from another option only when that improves the result. Present the refined wording or concept when applicable.
-
-Keep the response concise, concrete, and easy to compare. Use compact tables when helpful. Avoid filler, generic praise, and unsupported numerical scores.
+If an unresolved fact could change the ranking, make the recommendation conditional. State which option fits each plausible condition and identify the smallest check that would resolve the choice. If the evidence supports a shortlist, give the shortlist and the deciding question.

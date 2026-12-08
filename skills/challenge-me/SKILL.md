@@ -5,21 +5,18 @@ description: Stress-test an existing idea, proposal, plan, or decision. Use when
 
 # Challenge Me
 
-## Scope the critique
+## Stress-test the proposal
 
-Infer the proposal, its intended outcome, and the constraints that matter from the brief and available context. Proceed under a stated assumption when it allows a meaningful review. Ask up to three focused questions only if the missing information prevents a useful critique.
+Identify what the proposal is meant to achieve and what limits it. State an assumption if it lets you give useful feedback. Ask only when a missing fact prevents a useful review.
 
-If the user asks for both a critique and a broad range of conventional and unconventional alternatives, critique the proposal first, then use `explore-options` to develop and compare alternatives. Let the critique guide which directions to explore. Recommend a direction only if the user requests one or explicitly invokes `explore-options`. Honor an explicit request to leave the choice open.
+Make the strongest case for the proposal, then look for where it could fail. Check whether it solves the underlying problem, what it depends on, who bears the downside, and what the user gives up by choosing it. Check the available evidence where it could change your assessment.
 
-## Examine the proposal
+If the user also wants a range of alternatives, use what you found to guide `explore-options`.
 
-- Establish the strongest case for the proposal. Explain why its mechanism could achieve the goal and under what conditions.
-- Identify the failure modes most likely to change the decision. Explain the causal chain, who bears the downside, and which constraints, incentives, or dependencies make it plausible. Consider opportunity cost and whether the proposal addresses the underlying problem.
-- Distinguish demonstrated flaws from untested assumptions. Check the supplied materials and relevant sources when evidence could materially change the assessment. Cite sources next to the claims they support and state what remains uncertain.
-- Explain what evidence would change the assessment. Where practical, name the smallest test or observation that would distinguish the competing explanations.
+## Give the feedback
 
-## Present the critique
+Lead with the strongest objection. Say when it matters and what would happen. Add up to two other findings if they could change the decision. Give the strongest point in the proposal's favor if it changes your assessment. If the idea holds up, say what held up.
 
-Lead with the strongest objection and the condition under which it matters. If no material objection survives the review, say what held up. Give the strongest case for the proposal and focus the rest of the response on the findings that affect the decision. For consequential or complex proposals, expand on the tradeoffs, evidence gaps, and validation needed.
+Say what the evidence shows and what still needs testing. Cite sources near the claims they support. If one quick check could settle a real doubt, name it. Include a different approach if it addresses an objection or the user asks. Rank alternatives only if asked for a recommendation or if the user explicitly invokes `explore-options`. Honor a request to leave the choice open.
 
-Offer materially different alternatives when they address a finding or when the user asks for them. Consider scaling back, changing the mechanism, testing first, or keeping the current approach. Explain the key tradeoff for each. Avoid ranking alternatives unless the user asks for a recommendation or explicitly invokes `explore-options`.
+Aim for about 150 words by default. Follow the user's requested length and format. Use extra space for requested detail or evidence that changes the decision. Skip the recap, the play-by-play, and lines that could fit almost any proposal.

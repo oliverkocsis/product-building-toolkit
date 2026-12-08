@@ -11,7 +11,8 @@ repository/
 └── docs/
     ├── PRODUCT.md
     ├── DEVELOPMENT.md
-    ├── BACKLOG.md
+    ├── backlog/
+    │   └── 0000-change-request-title.md
     └── changelog/
         └── unreleased/
 ```
@@ -22,7 +23,7 @@ repository/
 | `AGENTS.md` | Agent responsibilities, operating rules, and workflows. |
 | `docs/PRODUCT.md` | Authoritative product specification. |
 | `docs/DEVELOPMENT.md` | Architecture, technical implementation, and development practices. |
-| `docs/BACKLOG.md` | Proposed and prioritized changes, including those under development. |
+| `docs/backlog/` | Prioritized change request files, ordered by filename prefix. |
 | `docs/changelog/unreleased/` | Active change requests and their development records. |
 | `docs/changelog/` | Immutable archive of released change requests. |
 
@@ -46,7 +47,7 @@ Provide the information required to understand, install, and run the project. Li
 - [Agent instructions](AGENTS.md)
 - [Product specification](docs/PRODUCT.md)
 - [Development documentation](docs/DEVELOPMENT.md)
-- [Backlog](docs/BACKLOG.md)
+- [Backlog](docs/backlog/)
 - [Changelog](docs/changelog/)
 ```
 
@@ -71,7 +72,7 @@ Copy the following instructions into the repository root. Agent roles and workfl
 
 ### Product Manager
 
-- Own PRODUCT.md, related product documentation, and BACKLOG.md.
+- Own PRODUCT.md, related product documentation, and the backlog.
 - Define and refine product purpose, scope, features, business rules, and requirements with the user.
 - Refine backlog items until their requirements are clear, implementable, and verifiable. Identify material dependencies and resolve product ambiguities.
 - Once development starts, leave the original backlog item unchanged. Record subsequent product requirements, user feedback, and approved scope changes in the active change request.
@@ -98,7 +99,7 @@ Copy the following instructions into the repository root. Agent roles and workfl
 
 1. The user adds and prioritizes a backlog item. The Product Manager refines its context and requirements with the user.
 2. The user approves the scope and instructs the Software Engineer to proceed.
-3. The Software Engineer creates a change request file in docs/changelog/unreleased/ using the [change request template](#change-request-template). Copy the refined backlog item verbatim, including relevant epic context. Keep the original backlog item and its snapshot unchanged during development.
+3. The Software Engineer creates a change request file in docs/changelog/unreleased/ using the [change request template](#change-request-template). Copy the refined backlog item verbatim, including any context needed to understand it. Keep the original backlog item and its snapshot unchanged during development.
 4. The Software Engineer plans, implements, and tests the change. Both roles record relevant refinements, approved additional requests, and decisions in the active change request. Keep related iterations together; create a separate backlog item for unrelated work.
 5. The latest explicitly approved requirement takes precedence over conflicting earlier requirements. Preserve the original request and the rationale for material changes.
 6. Follow the completion and release procedure.
@@ -125,14 +126,14 @@ The agreed requirements are implemented and verified, applicable checks pass, an
 
 ## Change Request Template
 
-Under Original Request, add only the parent epic context needed to understand the request. Paste the backlog item verbatim in a fenced `md` block. Use a longer fence if the item itself contains fenced code. Keep the rest of the record concise and focus on significant updates, decisions, and validation results. Always include Original Request and Release. Include other sections as needed.
+Under Original Request, add only the additional context needed to understand the request. Paste the backlog item verbatim in a fenced `md` block. Use a longer fence if the item itself contains fenced code. Keep the rest of the record concise and focus on significant updates, decisions, and validation results. Always include Original Request and Release. Include other sections as needed.
 
 ```md
 # Change request title
 
 ## Original Request
 
-<!-- Add relevant parent epic context, then paste the original backlog item verbatim in a fenced Markdown block. -->
+<!-- Add relevant context, then paste the original backlog item verbatim in a fenced Markdown block. -->
 
 ## Implementation Plan
 <!-- Intended technical approach and affected components. Update as needed. -->
@@ -229,23 +230,20 @@ Maintain the technical reference needed to develop, test, deploy, and operate th
 ## Operations
 ```
 
-## BACKLOG.md
+## Backlog
 
-Maintain a single backlog in priority order, with the highest-priority work first. Do not group items by status or assign numerical identifiers.
+Maintain the backlog as a small number of files in `docs/backlog/`, not one file per change request. Group related change requests in the same file, in any number; use a general file for unrelated ones if needed.
 
-- Use level-two headings for epics and level-three headings for stories. A change request may be an epic or a story. Use a general epic for standalone stories if needed.
-- Order epics by priority and stories within each epic by priority. Refer to items by unique, stable titles.
-- Keep the item template at the top of the document. Refine the context and requirements before development; no separate acceptance criteria, implementation plan, estimate, or status field is required.
-- When development begins, copy the refined item into an active change request file. Leave the original item unchanged and record all subsequent development updates in that file.
-- Retain the original backlog item until its release is confirmed. Do not remove implemented or tested items prematurely.
-
-````md
-# Backlog
-
-<!-- Epics and stories are ordered by priority. Use this template for each story; use a level-two heading for an epic. -->
+- Name each file `NNNN-title.md`, using a four-digit, zero-padded priority prefix and the title converted to lowercase, hyphen-separated words. Order files by their prefix, lowest number first, highest priority first.
+- Start new files on round multiples of 100 (`0000`, `0100`, `0200`, ...), leaving room to insert later without renaming existing files.
+- To insert a file between two existing ones, pick an unused integer between their prefixes, splitting the gap (e.g. between `0100` and `0200`, use `0150`; between `0100` and `0150`, use `0125`). Renumber the affected files only when no integer remains between two neighbors.
+- Within a file, use one level-two heading per change request, in priority order, highest first, using the item template below. A change request can be of any size. Reduce detail for lower-priority change requests further down the file; do not over-specify work that is not yet ready to start.
+- Refine the context and requirements of a backlog item before development; no separate acceptance criteria, implementation plan, estimate, or status field is required.
+- When development begins, copy the refined backlog item into an active change request file. Leave the original item in its backlog file unchanged and record all subsequent development updates in the change request.
+- Retain the original item in its backlog file until its release is confirmed. Do not remove implemented or tested items prematurely. Delete a backlog file only once it has no remaining items.
 
 ```md
-### Change request title
+## Change request title
 
 **Context**
 Why are we doing this?
@@ -253,9 +251,6 @@ Why are we doing this?
 **Requirements**
 What needs to be done?
 ```
-````
-
-An epic may contain its own context and requirements followed by its stories.
 
 ## Changelog
 
@@ -278,7 +273,7 @@ When development begins, create the change request record using the template emb
 
 - Follow the completion and release procedure in AGENTS.md. Archive only requests included in a confirmed successful release after explicit user acceptance and release authorization.
 - Finalize the Release section, then move the complete active record to the archive using the released filename. Do not rewrite or summarize it.
-- If an epic is developed and released as one request, archive its included stories together. If stories are released independently, archive them separately and retain the epic until its scope is complete. Do not duplicate previously archived stories.
+- If multiple change requests from the same backlog file are developed and released together, archive them together. If they are released independently, archive them separately and retain the file until its remaining change requests are released. Do not duplicate previously archived change requests.
 - Remove the corresponding backlog items and commit the archive and backlog changes together.
 - Never edit, rename, or delete archived records. Record later corrections or changes as new requests.
 - Review archived files in reverse chronological order by release date.

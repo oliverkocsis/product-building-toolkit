@@ -4,9 +4,9 @@ It brings together what I have learned through building products, experimenting 
 
 Everything is designed to be practical, reusable, and adaptable by both humans and AI agents.
 
-## Workflows
+## Handbooks
 
-- [CREED](workflows/creed.md) helps you frame a product problem, explore it with AI, and refine a deliverable over several turns.
+- [CREED](handbooks/creed.md) helps you frame a product problem, explore it with AI, and refine a deliverable over several turns.
 
 ## License
 

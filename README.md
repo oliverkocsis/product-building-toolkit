@@ -7,6 +7,7 @@ Everything is designed to be practical, reusable, and adaptable by both humans a
 ## Handbooks
 
 - [CREED](handbooks/creed.md) helps you frame a product problem, explore it with AI, and refine a deliverable over several turns.
+- [Build What the World Actually Needs](handbooks/build-what-the-world-actually-needs.md) helps you define a product problem, test demand, and scope an MVP.
 
 ## License
 

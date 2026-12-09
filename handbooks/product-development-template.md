@@ -66,7 +66,7 @@ Copy the following instructions into the repository root. Agent roles and workfl
 - Prefer executable scripts, tests, and automated checks over repeated manual or AI-driven procedures.
 - Keep project documentation and development records in version control. Report failed checks, unresolved issues, and deviations. Never claim successful validation or release without verification.
 - Do not change agent operating rules, roles, permissions, or approval requirements in AGENTS.md without explicit user approval.
-- Do not release software or archive a change request without the required user approval and confirmed release.
+- Release only a version the user has explicitly accepted for release. Archive change requests only after confirming the release succeeded.
 
 ## Roles
 
@@ -84,7 +84,7 @@ Copy the following instructions into the repository root. Agent roles and workfl
 - Own source code, tests, configuration, infrastructure, DEVELOPMENT.md, related technical documentation, README.md, AGENTS.md, and other technical resources.
 - Create active change request records, plan implementation, implement approved requirements, and run appropriate tests.
 - Maintain the implementation plan, development updates, technical decisions, and validation results in the active change request.
-- Report results and outstanding issues to the user. Obtain acceptance and request release authorization.
+- Present the verified implementation and any outstanding issues for a single review. Ask the user to accept the implementation for release.
 - During release preparation, update technical and repository documentation as needed, with user approval for changes to AGENTS.md operating rules.
 - Execute and verify authorized releases. Finalize and archive released change requests and remove their original backlog items.
 
@@ -106,15 +106,14 @@ Copy the following instructions into the repository root. Agent roles and workfl
 
 ## Completion and Release
 
-1. The Software Engineer verifies the agreed requirements, runs applicable checks, and records the results in the active change request. In the message presenting the results, explicitly ask the user to accept the implementation.
-2. Wait for the user to explicitly accept the implementation and mark the version as done. If the user requests changes, continue development, verify the updated implementation, and ask for acceptance again.
-3. After the user accepts, ask separately for explicit authorization to release that version. Wait for authorization before starting release preparation.
-4. After authorization, the Product Manager updates PRODUCT.md and related product documentation based on the original request, approved updates, and verified behavior.
-5. The Software Engineer updates DEVELOPMENT.md, related technical documentation, README.md, AGENTS.md, and other affected resources as necessary. Obtain explicit user approval for changes to agent operating rules.
-6. The Software Engineer verifies the implementation and synchronized documentation, resolves discrepancies, and commits the release candidate with its code, tests, documentation, and active change request records. If material changes to accepted behavior are needed, obtain renewed user acceptance and release authorization.
-7. Release using the project-specific procedure in DEVELOPMENT.md and verify success. If the user performs the release, obtain confirmation of its success. If release fails, retain the active records and backlog items, record the failure, and follow the project's recovery procedure.
-8. For each change request included in the confirmed release, complete its Release section and move the file from docs/changelog/unreleased/ to docs/changelog/, renaming it according to the changelog convention.
-9. Remove only the corresponding released backlog items. Commit the finalized archive files and backlog changes together. Never modify, rename, or delete archived records after this commit.
+1. The Software Engineer verifies the agreed requirements, runs applicable checks, and records the results in the active change request. Present the implementation and verification results in one review request. Ask the user to accept the implementation for release and state that acceptance authorizes documentation updates, commits, pushes, merges required by the project, release, and closeout.
+2. Wait for explicit acceptance before starting release preparation. If the user requests changes, implement and verify them, then present the updated version for acceptance. Once the user accepts, carry out the remaining steps without a separate release approval.
+3. The Product Manager incorporates the accepted changes into PRODUCT.md and related product documentation based on the original request, approved updates, and verified behavior.
+4. The Software Engineer updates DEVELOPMENT.md, related technical documentation, README.md, AGENTS.md, and other affected resources as necessary. Obtain explicit user approval for changes to agent operating rules.
+5. The Software Engineer verifies the implementation and synchronized documentation, resolves discrepancies, and commits the release candidate with its code, tests, documentation, and active change request records. If material changes to accepted behavior are needed, verify the updated version and return it for review and acceptance under steps 1 and 2.
+6. Follow the project-specific procedure in DEVELOPMENT.md to push and merge the release candidate, release it, and verify success. If the user performs the release, obtain confirmation of its success. If release fails, retain the active records and backlog items, record the failure, and follow the project's recovery procedure.
+7. For each change request included in the confirmed release, complete its Release section and move the file from docs/changelog/unreleased/ to docs/changelog/, renaming it according to the changelog convention.
+8. Remove only the corresponding released backlog items. Commit the finalized archive files and backlog changes together, then push and merge that commit according to the project's workflow. Never modify, rename, or delete archived records after this commit.
 
 ## Definition of Ready
 
@@ -122,7 +121,7 @@ The context and required behavior are clear enough to implement and verify. Mate
 
 ## Definition of Done
 
-The agreed requirements are implemented and verified, applicable checks pass, and the user explicitly accepts the implementation. A change request is closed only after release authorization, documentation synchronization, successful release, and archiving.
+The agreed requirements are implemented and verified, applicable checks pass, and the user explicitly accepts the implementation for release. A change request is closed after the documentation is synchronized, the release is verified, and the archive and backlog updates are committed and integrated.
 
 ## Change Request Template
 
@@ -162,7 +161,7 @@ Maintain the complete product specification. Begin with a concise product defini
 - Organize features by functional area or product component using a multilevel Markdown heading hierarchy. Do not assign feature identifiers or numbers.
 - Describe expected behavior, business rules, inputs, outputs, constraints, and meaningful edge cases clearly enough to implement and verify.
 - Document shared business rules, non-functional requirements, and miscellaneous requirements outside individual features where appropriate. Avoid technical implementation details and duplication.
-- During initial development, specify the intended first version. Thereafter, keep future changes in the backlog and active change request records. Incorporate accepted changes during authorized release preparation.
+- During initial development, specify the intended first version. Thereafter, keep future changes in the backlog and active change request records. Incorporate changes into the specification once the user accepts them for release.
 - Split large specifications into linked component documents, keeping PRODUCT.md as the entry point.
 
 ```md
@@ -199,7 +198,7 @@ Maintain the technical reference needed to develop, test, deploy, and operate th
 
 - Document the technology stack, architecture, component responsibilities, dependencies, data models, and integrations as relevant.
 - Specify development conventions, setup and validation commands, configuration, security, and operational procedures.
-- Define how to build, version, release, verify, and roll back the software. Specify how to identify a successful release and trace it to the corresponding Git tag, commit, or other release reference.
+- Define how to build, version, release, verify, and roll back the software. Document the branch, push, and merge procedures for the release candidate and the closeout commit. Specify how to identify a successful release and trace it to the corresponding Git tag, commit, or other release reference.
 - Describe the current implementation and significant technical constraints. Record the rationale for new consequential design decisions in the relevant change request; incorporate enduring decisions in this document. Do not maintain a separate decision log.
 - Link to executable configuration, schemas, and scripts instead of duplicating them. Never store credentials or secrets.
 - Split large documents into linked component files when necessary.
@@ -271,9 +270,9 @@ When development begins, create the change request record using the template emb
 
 ### Archiving rules
 
-- Follow the completion and release procedure in AGENTS.md. Archive only requests included in a confirmed successful release after explicit user acceptance and release authorization.
+- Follow the completion and release procedure in AGENTS.md. Archive only requests the user accepted for release and that were included in a confirmed successful release.
 - Finalize the Release section, then move the complete active record to the archive using the released filename. Do not rewrite or summarize it.
 - If multiple change requests from the same backlog file are developed and released together, archive them together. If they are released independently, archive them separately and retain the file until its remaining change requests are released. Do not duplicate previously archived change requests.
-- Remove the corresponding backlog items and commit the archive and backlog changes together.
+- Remove the corresponding backlog items, commit the archive and backlog changes together, and integrate the commit following the project's workflow.
 - Never edit, rename, or delete archived records. Record later corrections or changes as new requests.
 - Review archived files in reverse chronological order by release date.
